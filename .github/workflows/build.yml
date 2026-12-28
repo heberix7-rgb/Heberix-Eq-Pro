@@ -1,0 +1,18 @@
+name: Build HEBERIX EQ
+
+on:
+  push:
+  workflow_dispatch:
+
+jobs:
+  windows:
+    runs-on: windows-2022
+    steps:
+      - uses: actions/checkout@v5
+      - run: cmake -S . -B build -A x64
+      - run: cmake --build build --config Release --parallel
+      - uses: actions/upload-artifact@v6
+        with:
+          name: HEBERIX-EQ-Windows-VST3
+          path: build/HeberixEQ_artefacts/Release/VST3/
+      - run: ctest --test-dir build -C Release --output-on-failure
